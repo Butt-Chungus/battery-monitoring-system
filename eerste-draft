@@ -1,0 +1,27 @@
+#include <Wire.h>
+#include <Adafruit_INA219.h>
+
+Adafruit_INA219 ina219;
+
+void setup() {
+    Serial.begin(9600);
+
+    if (!ina219.begin()) {
+        Serial.println("INA219 niet gevonden!");
+        while (true) {
+            delay(100);
+        }
+    }
+
+    Serial.println("BMS gestart!");
+}
+
+void loop() {
+    float voltage = ina219.getBusVoltage_V();
+
+    Serial.print("Batterijspanning: ");
+    Serial.print(voltage, 2);
+    Serial.println(" V");
+
+    delay(500);
+}
